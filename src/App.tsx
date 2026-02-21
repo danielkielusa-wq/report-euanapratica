@@ -5,7 +5,7 @@ import { Step3Objectives } from './components/Step3Objectives';
 import { Step4Financial } from './components/Step4Financial';
 import { Step5Closing } from './components/Step5Closing';
 import { Step6Confirmation } from './components/Step6Confirmation';
-import { Sidebar } from './components/Sidebar';
+import { ProgressBar } from './components/ProgressBar';
 import { motion, AnimatePresence } from 'motion/react';
 
 const WEBHOOK_URL = 'https://n8n.sapunplugged.com/webhook/lead_form';
@@ -16,6 +16,7 @@ export default function App() {
   const [formData, setFormData] = useState({
     // Step 1
     name: '',
+    countryCode: 'BR',
     ddi: '55',
     whatsapp: '',
     email: '',
@@ -53,7 +54,7 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...formData,
-          whatsapp: `+${formData.ddi}${formData.whatsapp}`,
+          whatsapp: `+${formData.ddi}${formData.whatsapp.replace(/\D/g, '')}`,
           source: 'report.euanapratica.com',
           submittedAt: new Date().toISOString(),
         }),
@@ -71,42 +72,13 @@ export default function App() {
       case 1:
         return <Step1Personal data={formData} updateData={updateData} onNext={nextStep} />;
       case 2:
-        return (
-          <Step2Professional
-            data={formData}
-            updateData={updateData}
-            onNext={nextStep}
-            onBack={prevStep}
-          />
-        );
+        return <Step2Professional data={formData} updateData={updateData} onNext={nextStep} onBack={prevStep} />;
       case 3:
-        return (
-          <Step3Objectives
-            data={formData}
-            updateData={updateData}
-            onNext={nextStep}
-            onBack={prevStep}
-          />
-        );
+        return <Step3Objectives data={formData} updateData={updateData} onNext={nextStep} onBack={prevStep} />;
       case 4:
-        return (
-          <Step4Financial
-            data={formData}
-            updateData={updateData}
-            onNext={nextStep}
-            onBack={prevStep}
-          />
-        );
+        return <Step4Financial data={formData} updateData={updateData} onNext={nextStep} onBack={prevStep} />;
       case 5:
-        return (
-          <Step5Closing
-            data={formData}
-            updateData={updateData}
-            onSubmit={submitToWebhook}
-            onBack={prevStep}
-            isSubmitting={isSubmitting}
-          />
-        );
+        return <Step5Closing data={formData} updateData={updateData} onSubmit={submitToWebhook} onBack={prevStep} isSubmitting={isSubmitting} />;
       case 6:
         return <Step6Confirmation />;
       default:
@@ -115,22 +87,26 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col lg:flex-row font-sans">
-      <Sidebar currentStep={step} />
-
-      <main className="flex-1 relative">
-        {/* Decorative Circles Top Right */}
-        <div className="absolute top-0 right-0 pointer-events-none opacity-50 overflow-hidden w-full h-full lg:w-auto lg:h-auto z-0">
-           <div className="absolute top-[-100px] right-[-100px] w-[400px] h-[400px] rounded-full border border-gray-100"></div>
-           <div className="absolute top-[50px] right-[-50px] w-[200px] h-[200px] rounded-full border border-gray-100"></div>
-           <div className="absolute top-[200px] right-[-20px] w-[100px] h-[100px] rounded-full border border-gray-100"></div>
+    <div className="min-h-screen bg-gray-50 flex items-start justify-center font-sans">
+      <div className="w-full max-w-2xl mx-auto px-4 py-6 sm:py-10">
+        {/* Header */}
+        <div className="text-center mb-6">
+          <div className="inline-flex items-center gap-2.5 mb-6">
+            <div className="w-9 h-9 bg-gradient-to-br from-[#0055B8] to-[#00337A] rounded-xl flex items-center justify-center shadow-lg shadow-blue-900/20">
+              <div className="w-3.5 h-3.5 bg-white rounded-full shadow-[0_0_8px_rgba(255,255,255,0.5)]"></div>
+            </div>
+            <div className="text-left">
+              <span className="text-base font-bold text-gray-900 tracking-tight block leading-none">Global</span>
+              <span className="text-[10px] font-light tracking-[0.2em] uppercase text-gray-500">Career</span>
+            </div>
+          </div>
         </div>
 
-        <div className="max-w-3xl mx-auto p-6 lg:p-16 pt-8 lg:pt-24 relative z-10">
-          <div className="mb-8 lg:block hidden">
-            <span className="text-gray-400 text-sm font-medium tracking-wide uppercase">Step {step}/6</span>
-          </div>
+        {/* Progress Bar */}
+        <ProgressBar currentStep={step} />
 
+        {/* Form Card */}
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10 mt-6">
           <AnimatePresence mode="wait">
             <motion.div
               key={step}
@@ -144,7 +120,12 @@ export default function App() {
             </motion.div>
           </AnimatePresence>
         </div>
-      </main>
+
+        {/* Footer */}
+        <div className="text-center mt-6 text-xs text-gray-400 font-medium tracking-wider">
+          &copy; 2025 EUA NA PRATICA. TODOS OS DIREITOS RESERVADOS.
+        </div>
+      </div>
     </div>
   );
 }

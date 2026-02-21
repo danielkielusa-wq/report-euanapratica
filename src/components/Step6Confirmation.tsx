@@ -30,7 +30,7 @@ export const Step6Confirmation = () => {
       >
         <iframe
           className="absolute inset-0 w-full h-full"
-          src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=0"
+          src="https://www.youtube.com/embed/hsX8gWHrLRE?autoplay=0"
           title="YouTube video player"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
