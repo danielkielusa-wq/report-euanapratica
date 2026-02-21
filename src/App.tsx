@@ -8,7 +8,7 @@ import { Step6Confirmation } from './components/Step6Confirmation';
 import { ProgressBar } from './components/ProgressBar';
 import { motion, AnimatePresence } from 'motion/react';
 
-const WEBHOOK_URL = 'https://n8n.sapunplugged.com/webhook/lead_form';
+const WEBHOOK_URL = 'https://n8n.sapunplugged.com/webhook/lead_form2';
 
 export default function App() {
   const [step, setStep] = useState(1);
